@@ -1,0 +1,45 @@
+server:
+  host: 0.0.0.0
+  port: 8080
+  mode: debug
+
+database:
+  host: localhost
+  port: 5432
+  username: postgres
+  password: postgres
+  dbname: iot_platform
+  sslmode: disable
+  max_open_conns: 100
+  max_idle_conns: 10
+
+redis:
+  host: localhost
+  port: 6379
+  password: ""
+  db: 0
+
+jwt:
+  secret: your-secret-key-change-in-production
+  access_token_expire: 24h
+  refresh_token_expire: 168h
+
+mqtt:
+  broker: tcp://localhost:1883
+  client_id: iot-platform-server
+  username: ""
+  password: ""
+  topics:
+    - device/+/telemetry
+    - device/+/status
+    - device/+/event
+
+minio:
+  endpoint: localhost:9000
+  access_key: minioadmin
+  secret_key: minioadmin
+  bucket: iot-firmware
+  use_ssl: false
+
+casbin:
+  model_path: configs/rbac_model.conf
